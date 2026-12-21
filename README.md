@@ -63,7 +63,7 @@ O objetivo da página é levar o visitante a **agendar uma aula experimental pel
 
 ![Hero desktop](docs/screenshots/desktop-hero.webp)
 
-**Selos** — emblema de afiliado CrossFit com efeito holográfico, Wellhub e TotalPass disponíveis e adesivo da 1ª aula com a ponta descolando.
+**Selos** — emblema de afiliado CrossFit prateado com efeito metal, Wellhub e TotalPass disponíveis e adesivo redondo plastificado da 1ª aula com a ponta descolando.
 
 ![Selos desktop](docs/screenshots/desktop-selos.webp)
 
@@ -132,8 +132,8 @@ O objetivo da página é levar o visitante a **agendar uma aula experimental pel
 **Visual e interação**
 - Tema escuro único, com azul `#2ea8ff` como cor de destaque.
 - Hero com playlist de vídeos, transição entre eles e efeito de parallax.
-- Emblema "CrossFit Affiliate" com efeito holográfico: degradê furta-cor animado, reflexo de luz e textura de foil.
-- Adesivo da 1ª aula com a ponta levantada que "respira" e descola mais ao passar o mouse.
+- Emblema "CrossFit Affiliate" prateado com efeito metal: aço escovado, letras cromadas, barra polida e reflexo de luz animado.
+- Adesivo redondo da 1ª aula, com efeito plastificado e a ponta levantada que "respira" e descola mais ao passar o mouse.
 - Selo "Disponível" com ponto verde pulsando para Wellhub e TotalPass.
 - Animações de entrada ao rolar a página, botões magnéticos, cards com inclinação 3D e cursor customizado no desktop.
 - Menu com destaque da seção atual e menu em tela cheia no celular.

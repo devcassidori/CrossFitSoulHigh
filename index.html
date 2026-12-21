@@ -535,59 +535,71 @@
      SELOS DO HERO — sempre em uma linha
      ========================================================= */
   .badges { container-type: inline-size; list-style: none; width: 100%; max-width: 860px; margin-top: clamp(32px, 6vh, 60px);
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) auto; gap: clamp(6px, 1.4vw, 12px); align-items: center; }
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto; gap: clamp(6px, 1.4vw, 12px); align-items: center; }
   .badges > li { position: relative; align-self: stretch; border-radius: clamp(12px, 2.3cqi, 20px); border: 1px solid var(--line-2); background: color-mix(in srgb, var(--bg) 60%, transparent);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding: clamp(8px, 2cqi, 18px) clamp(6px, 1.9cqi, 18px);
     display: flex; flex-direction: column; justify-content: center; align-items: center; gap: clamp(5px, 1.2cqi, 10px); min-height: clamp(70px, 13cqi, 112px); text-align: center; min-width: 0; }
-  .pass-logos { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: clamp(6px, 2cqi, 18px); }
+  .pass-logos { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 1.8cqi, 16px); }
   .pass-logos i { width: 1px; align-self: stretch; min-height: 14px; background: var(--line-2); }
-  .badge-pass img { height: clamp(10px, 2.8cqi, 24px); width: auto; max-width: 100%; }
-  .badge-pass .tp { height: clamp(7px, 2cqi, 17px); }
-  .avail { display: inline-flex; align-items: center; gap: clamp(4px, .8cqi, 7px); font-size: clamp(7px, 1.25cqi, 11px); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #6ff0a8; white-space: nowrap;
-    padding: clamp(3px, .6cqi, 5px) clamp(6px, 1.2cqi, 10px) clamp(3px, .6cqi, 5px) clamp(5px, 1cqi, 8px); border-radius: 999px; background: rgba(38,208,124,.12); border: 1px solid rgba(38,208,124,.35); }
-  .avail::before { content: ""; flex-shrink: 0; width: clamp(5px, .8cqi, 7px); aspect-ratio: 1; border-radius: 50%; background: #26d07c; box-shadow: 0 0 0 0 rgba(38,208,124,.7); animation: availPing 2s ease-out infinite; }
+  .badge-pass img { height: clamp(16px, 3.5cqi, 30px); width: auto; max-width: 100%; }
+  .badge-pass .tp { height: clamp(12px, 2.5cqi, 21.5px); }
+  .avail { display: inline-flex; align-items: center; gap: 4px; font-size: clamp(6.5px, 1cqi, 8.5px); line-height: 1.2; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #6ff0a8; white-space: nowrap;
+    padding: 2px 7px 2px 5px; border-radius: 999px; background: rgba(38,208,124,.1); border: 1px solid rgba(38,208,124,.28); }
+  .avail::before { content: ""; flex-shrink: 0; width: 4px; aspect-ratio: 1; border-radius: 50%; background: #26d07c; box-shadow: 0 0 0 0 rgba(38,208,124,.7); animation: availPing 2s ease-out infinite; }
   .avail .ok { display: none; }
-  @keyframes availPing { to { box-shadow: 0 0 0 8px rgba(38,208,124,0); } }
+  @keyframes availPing { to { box-shadow: 0 0 0 5px rgba(38,208,124,0); } }
 
-  /* emblema afiliado com efeito holográfico */
-  .badge-cf { --foil: linear-gradient(115deg, #e9e9f0 0%, #ff8fd8 14%, #8fe9ff 28%, #b9ff9e 42%, #fff59a 54%, #ffb08f 66%, #c9a2ff 80%, #8fe9ff 92%, #e9e9f0 100%);
-    overflow: hidden; background: linear-gradient(160deg, #15191f, #0b0d11) !important; border-color: rgba(255,255,255,.18) !important; }
-  .badge-cf .cf-word, .badge-cf .cf-bar { background-image: var(--foil); background-size: 300% 300%; animation: holoShift 7s linear infinite; }
-  .badge-cf .cf-word { font-family: var(--f-display); font-size: clamp(14px, 4.6cqi, 40px); line-height: .9; color: transparent; -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 10px rgba(143,233,255,.18)); }
-  .badge-cf .cf-word sup { font-family: var(--f-body); font-size: .28em; font-weight: 700; vertical-align: top; margin-left: 2px; }
-  .badge-cf .cf-bar { display: block; width: 100%; padding: clamp(2px, .5cqi, 4px) 0; border-radius: 3px; color: #0b0d11; font-family: var(--f-body); font-weight: 700; font-size: clamp(6px, 1.15cqi, 13px); letter-spacing: .3em; text-indent: .3em; }
-  .badge-cf small { font-size: clamp(6px, .8cqi, 10px); font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-  .badge-cf::after { content: ""; position: absolute; inset: -40%; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.22) 48%, rgba(255,255,255,.04) 52%, transparent 60%); transform: translateX(-60%); animation: holoGlare 4.5s ease-in-out infinite; mix-blend-mode: screen; }
-  .badge-cf::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .14; background: repeating-linear-gradient(115deg, rgba(255,255,255,.5) 0 1px, transparent 1px 4px); mix-blend-mode: overlay; }
-  @keyframes holoShift { to { background-position: 300% 50%; } }
-  @keyframes holoGlare { 0%, 30% { transform: translateX(-60%); } 70%, 100% { transform: translateX(60%); } }
+  /* emblema afiliado em prata: chapa de aço escovado, letras cromadas e barra polida */
+  .badge-cf { overflow: hidden; border-color: transparent !important;
+    background: linear-gradient(165deg, #2b3036, #14171b 48%, #20242a) padding-box, linear-gradient(135deg, #f6f8fa, #6d757e 28%, #dfe4e9 50%, #59616a 74%, #e9edf1) border-box !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.2), inset 0 -1px 0 rgba(0,0,0,.5); }
+  .badge-cf .cf-word { font-family: var(--f-display); font-size: clamp(18px, 4.8cqi, 41px); line-height: 1.1; color: transparent;
+    background: linear-gradient(180deg, #fff 14%, #d3d9df 36%, #8b949d 52%, #4f5861 55%, #aab2ba 66%, #f4f6f8 86%); -webkit-background-clip: text; background-clip: text;
+    filter: drop-shadow(0 1px 0 rgba(0,0,0,.85)) drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
+  .badge-cf .cf-word sup { font-family: var(--f-body); font-size: .28em; font-weight: 700; vertical-align: top; margin-left: 2px; color: #d3d9df; }
+  .badge-cf .cf-bar { display: block; width: 100%; padding: clamp(3px, .5cqi, 4px) 0; border-radius: 3px; color: #171b20; font-family: var(--f-body); font-weight: 800; font-size: clamp(7px, 1.15cqi, 13px); letter-spacing: .3em; text-indent: .3em; text-shadow: 0 1px 0 rgba(255,255,255,.65);
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 1px, rgba(0,0,0,.05) 1px 2px, transparent 2px 5px), linear-gradient(100deg, #8d969f, #e9edf0 22%, #b3bbc3 42%, #fbfcfd 58%, #a4adb6 78%, #dbe0e5);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.6); }
+  .badge-cf small { font-size: clamp(6px, .8cqi, 10px); font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #b4bcc5; }
+  /* riscos do aço escovado */
+  .badge-cf::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 3px, rgba(0,0,0,.12) 3px 4px, transparent 4px 7px); }
+  /* reflexo de luz passando pelo metal */
+  .badge-cf::after { content: ""; position: absolute; inset: -40%; pointer-events: none; background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.1) 46%, rgba(255,255,255,.5) 50%, rgba(255,255,255,.1) 54%, transparent 58%); transform: translateX(-60%); animation: metalGlare 5.5s ease-in-out infinite; mix-blend-mode: soft-light; }
+  @keyframes metalGlare { 0%, 30% { transform: translateX(-60%); } 70%, 100% { transform: translateX(60%); } }
 
-  /* sticker 1ª aula com a ponta descolando */
-  @property --peel { syntax: '<percentage>'; inherits: true; initial-value: 17%; }
+  /* sticker redondo da 1ª aula, plastificado e com a ponta descolando.
+     --pp define a linha da dobra (na diagonal); o verso é o mesmo círculo espelhado nessa linha. */
+  @property --peel { syntax: '<percentage>'; inherits: true; initial-value: 41%; }
   @property --wob { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
   .badge-seal { padding: 0 !important; min-height: 0 !important; background: transparent !important; border: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-  .sticker { --peel: 17%; --pp: calc(var(--peel) + var(--wob)); position: relative; display: block; container-type: inline-size; width: clamp(66px, 13.5cqi, 116px); aspect-ratio: 1; transform: rotate(-7deg);
+  .sticker { --peel: 41%; --pp: calc(var(--peel) + var(--wob)); position: relative; display: block; container-type: inline-size; width: clamp(78px, 14cqi, 120px); aspect-ratio: 1; border-radius: 50%; transform: rotate(-7deg);
     filter: drop-shadow(0 10px 12px rgba(0,0,0,.5)) drop-shadow(0 2px 2px rgba(0,0,0,.35)); transition: --peel .45s var(--ease), transform .45s var(--ease); animation: peelIdle 3.2s ease-in-out infinite; }
-  .sticker:hover, .sticker:focus-visible { --peel: 26%; transform: rotate(-5deg); }
+  .sticker:hover, .sticker:focus-visible { --peel: 49%; transform: rotate(-5deg); }
   @keyframes peelIdle { 0%, 100% { --wob: 0%; } 50% { --wob: 2%; } }
-  .sticker-face { position: absolute; inset: 0; border-radius: 18%; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 0 14% 10% 12%;
-    color: #fff; background: radial-gradient(120% 90% at 25% 15%, var(--brand-2), var(--brand) 50%, var(--brand-deep)); box-shadow: inset 0 0 0 4px #f3f7fb, inset 0 0 0 5px rgba(0,0,0,.08);
+  .sticker-face { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 3% 8% 0; text-align: center;
+    color: #fff; background: radial-gradient(circle at 32% 22%, var(--brand-2), var(--brand) 42%, var(--brand-deep) 88%); box-shadow: inset 0 0 0 4cqi #f3f7fb, inset 0 0 0 4.8cqi rgba(0,30,70,.28);
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--pp)), calc(100% - var(--pp)) 100%, 0 100%); }
-  .sticker-face b { font-family: var(--f-display); font-weight: 400; font-size: 40cqi; line-height: .85; letter-spacing: -.01em; }
-  .sticker-face span { font-weight: 900; font-size: 9cqi; line-height: 1.05; letter-spacing: .04em; margin-top: 4cqi; }
-  .sticker-face small { font-weight: 700; font-size: 7.5cqi; letter-spacing: .06em; text-transform: uppercase; margin-top: 3cqi; opacity: .85; }
-  /* sombra da dobra sobre o adesivo */
-  .sticker-face::before { content: ""; position: absolute; left: calc(100% - var(--pp) * 1.6); top: calc(100% - var(--pp) * 1.6); width: calc(var(--pp) * 1.6); height: calc(var(--pp) * 1.6);
-    background: linear-gradient(135deg, transparent 52%, rgba(0,0,0,.38) 78%); pointer-events: none; }
+  .sticker-face b { font-family: var(--f-display); font-weight: 400; font-size: 31cqi; line-height: 1.12; letter-spacing: -.01em; }
+  .sticker-face span { font-weight: 800; font-size: 8.4cqi; line-height: 1.08; letter-spacing: .02em; }
+  .sticker-face small { font-weight: 700; font-size: 7.4cqi; line-height: 1.1; letter-spacing: .04em; text-transform: uppercase; margin-top: 2.5cqi; }
+  /* sombra que a ponta levantada faz no adesivo */
+  .sticker-face::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(0,18,45,.45); filter: blur(2.6cqi); transform: translate(calc(96% - var(--pp)), calc(97% - var(--pp))); pointer-events: none; }
+  /* película plástica: reflexo curvo no topo, faixa de luz e brilho na borda */
+  .sticker-face::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(ellipse 62% 40% at 40% 8%, rgba(255,255,255,.62), rgba(255,255,255,.16) 96%, transparent 100%),
+      linear-gradient(118deg, transparent 56%, rgba(255,255,255,.2) 56.6%, rgba(255,255,255,.1) 65%, transparent 65.6%, transparent 68%, rgba(255,255,255,.16) 68.6%, transparent 72%);
+    box-shadow: inset 1.2cqi 1.4cqi 1.6cqi rgba(255,255,255,.75), inset -1.5cqi -2cqi 4cqi rgba(0,25,65,.4); }
   /* verso do adesivo (a ponta levantada) */
-  .sticker::after { content: ""; position: absolute; left: calc(100% - var(--pp)); top: calc(100% - var(--pp)); width: var(--pp); height: var(--pp);
-    clip-path: polygon(0 0, 100% 0, 0 100%); border-top-left-radius: 30%;
-    background: linear-gradient(135deg, #b9c5d1 0%, #f7f9fb 38%, #dde4eb 70%, #aebbc8 100%); box-shadow: -3px -3px 6px rgba(0,0,0,.25) inset; }
+  .sticker::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; transform: translate(calc(100% - var(--pp)), calc(100% - var(--pp)));
+    clip-path: polygon(0 0, var(--pp) 0, 0 var(--pp));
+    background: linear-gradient(135deg, #cfd8e0 14%, #fff calc(var(--pp) * .36), #e6ecf1 calc(var(--pp) * .42), #9facb8 calc(var(--pp) * .5)); box-shadow: inset 1px 1px 1px rgba(255,255,255,.9); }
   .badges.in .badge-seal { animation: stickIn .6s cubic-bezier(.3, 1.4, .5, 1) .5s both; }
   @keyframes stickIn { 0% { opacity: 0; transform: rotate(-5deg) scale(1.15); } 100% { opacity: 1; transform: none; } }
 
-  @container (max-width: 520px) { .badge-cf small { display: none; } .avail { letter-spacing: .05em; } }
-  @container (max-width: 320px) { .pass-logos { flex-direction: column; gap: 6px; } .pass-logos i { display: none; } .avail .txt { display: none; } .avail .ok { display: inline; font-size: 1.15em; line-height: 1; } }
+  @container (max-width: 520px) { .badge-cf small { display: none; } .badges { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) auto; }
+    /* no celular os logos ficam empilhados para caberem maiores */
+    .pass-logos { flex-direction: column; gap: 7px; } .pass-logos i { display: none; } .badge-pass img { height: clamp(16px, 5cqi, 24px); } .badge-pass .tp { height: clamp(11px, 3.2cqi, 16px); } }
+  @container (max-width: 320px) { .avail .txt { display: none; } .avail .ok { display: inline; font-size: 1.15em; line-height: 1; } }
   @media (prefers-reduced-motion: reduce) { .badge-cf::after { display: none; } .sticker, .badges.in .badge-seal { animation: none; } }
 
   /* imagens nos cards de "O treino" */
