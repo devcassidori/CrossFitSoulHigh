@@ -539,11 +539,6 @@
   .pass-logos i { width: 1px; align-self: stretch; min-height: 14px; background: var(--line-2); }
   .badge-pass img { height: clamp(16px, 3.5cqi, 30px); width: auto; max-width: 100%; }
   .badge-pass .tp { height: clamp(12px, 2.5cqi, 21.5px); }
-  .avail { display: inline-flex; align-items: center; gap: 4px; font-size: clamp(6.5px, 1cqi, 8.5px); line-height: 1.2; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #6ff0a8; white-space: nowrap;
-    padding: 2px 7px 2px 5px; border-radius: 999px; background: rgba(38,208,124,.1); border: 1px solid rgba(38,208,124,.28); }
-  .avail::before { content: ""; flex-shrink: 0; width: 4px; aspect-ratio: 1; border-radius: 50%; background: #26d07c; box-shadow: 0 0 0 0 rgba(38,208,124,.7); animation: availPing 2s ease-out infinite; }
-  .avail .ok { display: none; }
-  @keyframes availPing { to { box-shadow: 0 0 0 5px rgba(38,208,124,0); } }
 
   /* emblema afiliado em prata: chapa de aço escovado, letras cromadas e barra polida */
   .badge-cf { overflow: hidden; border-color: transparent !important;
@@ -567,7 +562,6 @@
   @container (max-width: 520px) { .badge-cf small { display: none; } .badges { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
     /* no celular os logos ficam empilhados para caberem maiores */
     .pass-logos { flex-direction: column; gap: 7px; } .pass-logos i { display: none; } .badge-pass img { height: clamp(16px, 5cqi, 24px); } .badge-pass .tp { height: clamp(11px, 3.2cqi, 16px); } }
-  @container (max-width: 320px) { .avail .txt { display: none; } .avail .ok { display: inline; font-size: 1.15em; line-height: 1; } }
   @media (prefers-reduced-motion: reduce) { .badge-cf::after { display: none; } }
 
   /* imagens nos cards de "O treino" */
@@ -738,9 +732,8 @@
             <span class="cf-bar" aria-hidden="true">AFFILIATE</span>
             <small>Afiliado oficial</small>
           </li>
-          <li class="badge-pass" aria-label="Disponível no Wellhub e no TotalPass">
+          <li class="badge-pass" aria-label="Aceitamos Wellhub e TotalPass">
             <span class="pass-logos"><img src="assets/wellhub.svg" alt="Wellhub (Gympass)" width="123" height="24" /><i aria-hidden="true"></i><img class="tp" src="assets/totalpass.svg" alt="TotalPass" width="153" height="17" /></span>
-            <span class="avail"><span class="txt">Disponível</span><span class="ok" aria-hidden="true">✓</span></span>
           </li>
         </ul>
       </div>
