@@ -531,7 +531,7 @@
      SELOS DO HERO — sempre em uma linha
      ========================================================= */
   .badges { container-type: inline-size; list-style: none; width: 100%; max-width: 860px; margin-top: clamp(32px, 6vh, 60px);
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto; gap: clamp(6px, 1.4vw, 12px); align-items: center; }
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(6px, 1.4vw, 12px); align-items: center; }
   .badges > li { position: relative; align-self: stretch; border-radius: clamp(12px, 2.3cqi, 20px); border: 1px solid var(--line-2); background: color-mix(in srgb, var(--bg) 60%, transparent);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding: clamp(8px, 2cqi, 18px) clamp(6px, 1.9cqi, 18px);
     display: flex; flex-direction: column; justify-content: center; align-items: center; gap: clamp(5px, 1.2cqi, 10px); min-height: clamp(70px, 13cqi, 112px); text-align: center; min-width: 0; }
@@ -563,40 +563,12 @@
   .badge-cf::after { content: ""; position: absolute; inset: -40%; pointer-events: none; background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.1) 46%, rgba(255,255,255,.5) 50%, rgba(255,255,255,.1) 54%, transparent 58%); transform: translateX(-60%); animation: metalGlare 5.5s ease-in-out infinite; mix-blend-mode: soft-light; }
   @keyframes metalGlare { 0%, 30% { transform: translateX(-60%); } 70%, 100% { transform: translateX(60%); } }
 
-  /* sticker redondo da 1ª aula, plastificado e com a ponta descolando.
-     --pp define a linha da dobra (na diagonal); o verso é o mesmo círculo espelhado nessa linha. */
-  @property --peel { syntax: '<percentage>'; inherits: true; initial-value: 41%; }
-  @property --wob { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
-  .badge-seal { padding: 0 !important; min-height: 0 !important; background: transparent !important; border: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-  .sticker { --peel: 41%; --pp: calc(var(--peel) + var(--wob)); position: relative; display: block; container-type: inline-size; width: clamp(78px, 14cqi, 120px); aspect-ratio: 1; border-radius: 50%; transform: rotate(-7deg);
-    filter: drop-shadow(0 10px 12px rgba(0,0,0,.5)) drop-shadow(0 2px 2px rgba(0,0,0,.35)); transition: --peel .45s var(--ease), transform .45s var(--ease); animation: peelIdle 3.2s ease-in-out infinite; }
-  .sticker:hover, .sticker:focus-visible { --peel: 49%; transform: rotate(-5deg); }
-  @keyframes peelIdle { 0%, 100% { --wob: 0%; } 50% { --wob: 2%; } }
-  .sticker-face { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 3% 8% 0; text-align: center;
-    color: #fff; background: radial-gradient(circle at 32% 22%, var(--brand-2), var(--brand) 42%, var(--brand-deep) 88%); box-shadow: inset 0 0 0 4cqi #f3f7fb, inset 0 0 0 4.8cqi rgba(0,30,70,.28);
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--pp)), calc(100% - var(--pp)) 100%, 0 100%); }
-  .sticker-face b { font-family: var(--f-display); font-weight: 400; font-size: 31cqi; line-height: 1.12; letter-spacing: -.01em; }
-  .sticker-face span { font-weight: 800; font-size: 8.4cqi; line-height: 1.08; letter-spacing: .02em; }
-  .sticker-face small { font-weight: 700; font-size: 7.4cqi; line-height: 1.1; letter-spacing: .04em; text-transform: uppercase; margin-top: 2.5cqi; }
-  /* sombra que a ponta levantada faz no adesivo */
-  .sticker-face::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(0,18,45,.45); filter: blur(2.6cqi); transform: translate(calc(96% - var(--pp)), calc(97% - var(--pp))); pointer-events: none; }
-  /* película plástica: reflexo curvo no topo, faixa de luz e brilho na borda */
-  .sticker-face::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
-    background: radial-gradient(ellipse 62% 40% at 40% 8%, rgba(255,255,255,.62), rgba(255,255,255,.16) 96%, transparent 100%),
-      linear-gradient(118deg, transparent 56%, rgba(255,255,255,.2) 56.6%, rgba(255,255,255,.1) 65%, transparent 65.6%, transparent 68%, rgba(255,255,255,.16) 68.6%, transparent 72%);
-    box-shadow: inset 1.2cqi 1.4cqi 1.6cqi rgba(255,255,255,.75), inset -1.5cqi -2cqi 4cqi rgba(0,25,65,.4); }
-  /* verso do adesivo (a ponta levantada) */
-  .sticker::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; transform: translate(calc(100% - var(--pp)), calc(100% - var(--pp)));
-    clip-path: polygon(0 0, var(--pp) 0, 0 var(--pp));
-    background: linear-gradient(135deg, #cfd8e0 14%, #fff calc(var(--pp) * .36), #e6ecf1 calc(var(--pp) * .42), #9facb8 calc(var(--pp) * .5)); box-shadow: inset 1px 1px 1px rgba(255,255,255,.9); }
-  .badges.in .badge-seal { animation: stickIn .6s cubic-bezier(.3, 1.4, .5, 1) .5s both; }
-  @keyframes stickIn { 0% { opacity: 0; transform: rotate(-5deg) scale(1.15); } 100% { opacity: 1; transform: none; } }
 
-  @container (max-width: 520px) { .badge-cf small { display: none; } .badges { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) auto; }
+  @container (max-width: 520px) { .badge-cf small { display: none; } .badges { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
     /* no celular os logos ficam empilhados para caberem maiores */
     .pass-logos { flex-direction: column; gap: 7px; } .pass-logos i { display: none; } .badge-pass img { height: clamp(16px, 5cqi, 24px); } .badge-pass .tp { height: clamp(11px, 3.2cqi, 16px); } }
   @container (max-width: 320px) { .avail .txt { display: none; } .avail .ok { display: inline; font-size: 1.15em; line-height: 1; } }
-  @media (prefers-reduced-motion: reduce) { .badge-cf::after { display: none; } .sticker, .badges.in .badge-seal { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .badge-cf::after { display: none; } }
 
   /* imagens nos cards de "O treino" */
   .tile { min-height: 300px; isolation: isolate; }
@@ -769,11 +741,6 @@
           <li class="badge-pass" aria-label="Disponível no Wellhub e no TotalPass">
             <span class="pass-logos"><img src="assets/wellhub.svg" alt="Wellhub (Gympass)" width="123" height="24" /><i aria-hidden="true"></i><img class="tp" src="assets/totalpass.svg" alt="TotalPass" width="153" height="17" /></span>
             <span class="avail"><span class="txt">Disponível</span><span class="ok" aria-hidden="true">✓</span></span>
-          </li>
-          <li class="badge-seal">
-            <a class="sticker js-cta" href="#" target="_blank" rel="noopener" aria-label="Primeira aula experimental: agendar pelo WhatsApp">
-              <span class="sticker-face"><b>1ª</b><span>AULA<br />EXPERIMENTAL</span><small>agende já</small></span>
-            </a>
           </li>
         </ul>
       </div>
