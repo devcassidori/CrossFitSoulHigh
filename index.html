@@ -370,8 +370,6 @@
   .c-card .go { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; font-weight: 700; color: var(--brand); }
   .c-card .go svg { width: 14px; height: 14px; transition: transform .3s var(--ease); }
   .c-card:hover .go svg { transform: translateX(4px); }
-  .c-card .copy { position: absolute; top: 18px; right: 18px; z-index: 2; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card-2); font-size: .74rem; font-weight: 700; cursor: pointer; transition: border-color .2s, color .2s; }
-  .c-card .copy:hover { border-color: var(--brand); color: var(--brand); }
 
   /* =========================================================
      FOOTER
@@ -461,7 +459,6 @@
     .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .c-card { flex-direction: row; align-items: center; padding: 18px; gap: 16px; }
     .c-card .go { display: none; }
-    .c-card .copy { position: static; margin-left: auto; flex-shrink: 0; }
     .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
     footer { padding-bottom: 120px; }
     .sticky-cta { display: block; }
@@ -478,7 +475,6 @@
     .btn-lg { min-height: 56px; padding: 14px 10px 14px 18px; font-size: .82rem; }
     .coach-item { padding: 15px; }
     .cta-box .plates { opacity: .45; }
-    .c-card .copy { display: none; }
   }
   @media (max-height: 560px) and (orientation: landscape) {
     .hero { min-height: auto; padding: 110px 0 70px; }
@@ -977,7 +973,6 @@
           <span class="c-ic"><svg><use href="#i-pin"/></svg></span>
           <div><small>Endereço</small><strong>Rua Itaici, 415</strong></div>
           <span class="go">Como chegar <svg><use href="#i-arrow"/></svg></span>
-          <button class="copy" type="button" data-copy="Rua Itaici, 415 - Santa Teresinha, São Paulo - SP, 02460-030" data-label="Endereço">Copiar</button>
         </div>
       </div>
     </div>
@@ -1202,11 +1197,6 @@
   /* Copy (WhatsApp / endereço) */
   const toast = document.getElementById('toast'); let tt;
   function showToast(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2200); }
-  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async e => {
-    e.preventDefault(); e.stopPropagation();
-    try { await navigator.clipboard.writeText(b.dataset.copy); showToast((b.dataset.label || 'Texto') + ' copiado!'); b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar', 2000); }
-    catch { showToast(b.dataset.copy); }
-  }));
 
   /* Destaca o dia de hoje nos horários */
   (function () { const d = new Date().getDay(); document.querySelectorAll('.h-row').forEach(r => r.classList.toggle('today', r.dataset.days.split(',').includes(String(d)))); })();
