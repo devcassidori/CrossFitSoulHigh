@@ -1,0 +1,10 @@
+{
+  "name": "CrossFit SoulHigh",
+  "short_name": "SoulHigh",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "theme_color": "#090b0e",
+  "background_color": "#090b0e",
+  "display": "standalone"
+}
