@@ -209,6 +209,9 @@
   .menu-open .m-links a { opacity: 1; transform: none; }
   .menu-open .m-links li:nth-child(2) a { transition-delay: .04s; } .menu-open .m-links li:nth-child(3) a { transition-delay: .08s; }
   .menu-open .m-links li:nth-child(4) a { transition-delay: .12s; } .menu-open .m-links li:nth-child(5) a { transition-delay: .16s; }
+  /* fade ao trocar de seção pelos links do menu */
+  .nav-fade { position: fixed; inset: 0; z-index: 44; background: var(--bg); opacity: 0; pointer-events: none; transition: opacity .32s var(--ease); }
+  .nav-fade.on { opacity: 1; pointer-events: auto; }
   .m-foot { margin-top: auto; padding-top: 32px; display: grid; gap: 20px; }
   .m-foot .btn { width: 100%; }
 
@@ -682,6 +685,7 @@
   </div>
 </header>
 
+<div class="nav-fade" id="navFade" aria-hidden="true"></div>
 <div class="mobile-menu" id="mobileMenu" aria-label="Menu">
   <ul class="m-links">
     <li><a href="#box"><small>01</small>O Box</a></li>
@@ -1131,6 +1135,22 @@
   }
   addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
   onScroll();
+
+  /* Links do menu: a tela escurece, pula para a seção e reaparece */
+  const navFade = document.getElementById('navFade');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.nav-links a[href^="#"], .m-links a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (!target || calm.matches) return;
+    e.preventDefault(); setMenu(false);
+    navFade.classList.add('on');
+    setTimeout(() => {
+      target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      history.pushState(null, '', a.getAttribute('href'));
+      lastY = scrollY; nav.classList.remove('hide');
+      requestAnimationFrame(() => navFade.classList.remove('on'));
+    }, 340);
+  }));
 
   /* Scrollspy */
   const spyLinks = [...document.querySelectorAll('.nav-links a, .m-links a')];
