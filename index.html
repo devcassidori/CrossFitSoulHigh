@@ -563,12 +563,12 @@
   @keyframes holoGlare { 0%, 30% { transform: translateX(-60%); } 70%, 100% { transform: translateX(60%); } }
 
   /* sticker 1ª aula com a ponta descolando */
-  @property --peel { syntax: '<percentage>'; inherits: true; initial-value: 28%; }
+  @property --peel { syntax: '<percentage>'; inherits: true; initial-value: 18%; }
   .badge-seal { padding: 0 !important; min-height: 0 !important; background: transparent !important; border: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-  .sticker { --peel: 28%; position: relative; display: block; container-type: inline-size; width: clamp(66px, 13.5cqi, 116px); aspect-ratio: 1; transform: rotate(-7deg);
+  .sticker { --peel: 18%; position: relative; display: block; container-type: inline-size; width: clamp(66px, 13.5cqi, 116px); aspect-ratio: 1; transform: rotate(-7deg);
     filter: drop-shadow(0 10px 12px rgba(0,0,0,.5)) drop-shadow(0 2px 2px rgba(0,0,0,.35)); transition: --peel .45s var(--ease), transform .45s var(--ease); animation: peelIdle 3.2s ease-in-out infinite; }
-  .badges.in .sticker:hover, .sticker:hover, .sticker:focus-visible { --peel: 40%; transform: rotate(-3deg) translateY(-2px); animation: none; }
-  @keyframes peelIdle { 0%, 100% { --peel: 26%; } 50% { --peel: 31%; } }
+  .badges.in .sticker:hover, .sticker:hover, .sticker:focus-visible { --peel: 21%; transform: rotate(-5deg); animation: none; }
+  @keyframes peelIdle { 0%, 100% { --peel: 17%; } 50% { --peel: 19%; } }
   .sticker-face { position: absolute; inset: 0; border-radius: 18%; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 0 14% 10% 12%;
     color: #fff; background: radial-gradient(120% 90% at 25% 15%, var(--brand-2), var(--brand) 50%, var(--brand-deep)); box-shadow: inset 0 0 0 4px #f3f7fb, inset 0 0 0 5px rgba(0,0,0,.08);
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--peel)), calc(100% - var(--peel)) 100%, 0 100%); }
@@ -583,7 +583,7 @@
     clip-path: polygon(0 0, 100% 0, 0 100%); border-top-left-radius: 30%;
     background: linear-gradient(135deg, #b9c5d1 0%, #f7f9fb 38%, #dde4eb 70%, #aebbc8 100%); box-shadow: -3px -3px 6px rgba(0,0,0,.25) inset; }
   .badges.in .sticker { animation: stickIn .6s cubic-bezier(.3, 1.4, .5, 1) .5s both, peelIdle 3.2s ease-in-out 1.2s infinite; }
-  @keyframes stickIn { 0% { opacity: 0; transform: rotate(-22deg) scale(1.5) translateY(-10px); } 100% { opacity: 1; transform: rotate(-7deg) scale(1); } }
+  @keyframes stickIn { 0% { opacity: 0; transform: rotate(-12deg) scale(1.15); } 100% { opacity: 1; transform: rotate(-7deg) scale(1); } }
 
   @container (max-width: 520px) { .badge-cf small { display: none; } .avail { letter-spacing: .05em; } }
   @container (max-width: 320px) { .pass-logos { flex-direction: column; gap: 6px; } .pass-logos i { display: none; } .avail .txt { display: none; } .avail .ok { display: inline; font-size: 1.15em; line-height: 1; } }
